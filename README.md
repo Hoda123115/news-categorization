@@ -3,7 +3,7 @@
 A news article classifier built as the final project of the Route AI & ML course. The app predicts the category of a news article: **World, Sports, Business, or Sci/Tech**.
 
 ## Demo
-Demo link: (will be added after deployment)
+Demo link: (https://news-categorization-ceh2azqnvnvud2kfrn2bkh.streamlit.app/)
 
 ## Dataset
 [AG News](https://huggingface.co/datasets/fancyzhx/ag_news): 120,000 training articles and 7,600 test articles across 4 balanced categories.
@@ -36,7 +36,7 @@ The full experiments (EDA, preprocessing, baseline, tuning, fine-tuning, evaluat
 pip install -r requirements.txt
 python -m streamlit run app.py
 ```
-The fine-tuned DistilBERT model must be placed in `model/distilbert_news/`.
+The fine-tuned model is hosted on Hugging Face (`mahmoudyousery/news-distilbert-agnews`) and is downloaded automatically on the first run.
 
 ## Contributions
 This project was done individually by Mahmoud: all data analysis, modeling, evaluation, and the Streamlit application.
