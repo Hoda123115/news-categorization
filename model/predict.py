@@ -3,10 +3,17 @@ import torch
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 from model.preprocess import clean_for_model
 
-MODEL_DIR = os.path.join(os.path.dirname(__file__), "distilbert_news")
+LOCAL_DIR = os.path.join(os.path.dirname(__file__), "distilbert_news")
+HUB_ID = "mahmoudyousery/news-distilbert-agnews"
 
-tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR)
-model = AutoModelForSequenceClassification.from_pretrained(MODEL_DIR)
+# Use the local folder if it exists, otherwise download from Hugging Face
+if os.path.isdir(LOCAL_DIR):
+    MODEL_SOURCE = LOCAL_DIR
+else:
+    MODEL_SOURCE = HUB_ID
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_SOURCE)
+model = AutoModelForSequenceClassification.from_pretrained(MODEL_SOURCE)
 model.eval()
 
 
